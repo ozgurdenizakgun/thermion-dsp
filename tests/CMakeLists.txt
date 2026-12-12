@@ -16,3 +16,8 @@ thermion_add_test(test_realtime)
 
 # Contains a benchmark, so it must not compete with the other tests for a core.
 set_tests_properties(test_realtime PROPERTIES RUN_SERIAL TRUE)
+
+# Largest share of the real-time budget that the benchmark accepts. Raise it only for machines that
+# are known to be slow, such as shared CI runners.
+set(THERMION_BENCHMARK_LIMIT "0.33" CACHE STRING "Benchmark limit as a share of the block time")
+target_compile_definitions(test_realtime PRIVATE THERMION_BENCHMARK_LIMIT=${THERMION_BENCHMARK_LIMIT})

@@ -255,7 +255,7 @@ void benchmark()
 
        #ifdef NDEBUG
         // The median is used because other programs may occupy the cores while the test runs.
-        checkBelow ("median / budget", median / budgetMs, 0.33);
+        checkBelow ("median / budget", median / budgetMs, THERMION_BENCHMARK_LIMIT);
        #endif
     }
 

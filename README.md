@@ -151,7 +151,7 @@ The tests need no framework and no JUCE:
 
 Aliasing is measured with a 1 kHz tone on an odd FFT bin. Folded harmonics then never coincide with true ones.
 
-**Results.** All four tests pass with Apple clang 21 on an Apple M6. The harmonic and aliasing figures are for a 1 kHz sine at 48 kHz. The first two rows are printed by `test_harmonics`. The third was measured by running a JavaScript translation of the DSP headers, which agrees with the C++ build on the first two rows.
+**Results.** All four tests pass with Apple clang 21 on an Apple M6. With MSVC on Windows all checks pass except the speed limit at 8x on the slow GitHub runner, see below. The harmonic and aliasing figures are for a 1 kHz sine at 48 kHz. The first two rows are printed by `test_harmonics`. The third was measured by running a JavaScript translation of the DSP headers, which agrees with the C++ build on the first two rows.
 
 | Setting | H2 | H3 | Aliasing 1x | 4x | 8x FIR |
 |---|---|---|---|---|---|
@@ -168,6 +168,8 @@ Time per block of 512 stereo samples at 48 kHz (budget 10.67 ms), measured at lo
 | 1x | 0.42 ms | 4 % |
 | 4x | 1.35 ms | 13 % |
 | 8x | 2.53 ms | 24 % |
+
+On a shared GitHub Actions Windows runner the medians were 7 % (1x), 23 % (4x) and 42 % (8x). That is above the default limit of 33 %, so the workflow raises it with `-DTHERMION_BENCHMARK_LIMIT`. If 8x is too heavy for your machine, use 4x.
 
 The engine made no heap allocation while processing. The Audio Unit passes `auval`. Beyond that, the plug-in was tried by hand in GarageBand on macOS and in FL Studio on Windows 10, without audible clicks or dropouts. There is no systematic host test yet.
 

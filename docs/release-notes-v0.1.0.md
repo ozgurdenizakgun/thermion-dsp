@@ -17,6 +17,7 @@ Installation steps are in the README.
 - The macOS build is not notarised and the Windows build is not code-signed, so both systems may warn. The README explains what to do.
 - No Intel Mac build.
 - Only the two hosts above have been tried.
+- 8x oversampling is CPU-heavy: about 24 % of the real-time budget on an Apple M6 and 42 % on a slow shared Windows server. Use 4x if needed.
 - With every control at maximum, aliasing at 8x is about -67 dBc; at moderate and hard settings it is below -100 dBc.
 
 Licence: GNU AGPLv3. The source for these binaries is this repository at the tag `v0.1.0`.
