@@ -16,7 +16,7 @@ jobs:
 
       - name: Configure
         # Shared runners are slow (8x needs about 42 % of the block time), so the limit is higher here.
-        run: cmake -S . -B build-windows -A x64 -DTHERMION_BENCHMARK_LIMIT=0.75
+        run: cmake -S . -B build-windows -A x64 "-DTHERMION_BENCHMARK_LIMIT=0.75"
 
       - name: Build
         run: cmake --build build-windows --config Release --parallel
