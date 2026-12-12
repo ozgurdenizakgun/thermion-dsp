@@ -1,0 +1,34 @@
+name: Windows build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S . -B build-windows -A x64
+
+      - name: Build
+        run: cmake --build build-windows --config Release --parallel
+
+      - name: Upload plug-in
+        uses: actions/upload-artifact@v4
+        with:
+          name: Thermion-Windows-x64
+          path: |
+            build-windows/Thermion_artefacts/Release/VST3
+            build-windows/Thermion_artefacts/Release/Standalone/Thermion.exe
+          if-no-files-found: error
+
+      # After the upload: shared runners are slow and may miss the benchmark limit.
+      - name: Test
+        run: ctest --test-dir build-windows -C Release --output-on-failure
